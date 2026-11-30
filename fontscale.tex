@@ -453,9 +453,8 @@ This section documents the commands provided by the \pkg{fontscale} package.
   \begin{itemize}
     \item
     Issues a warning if the current font size does not equal the font size of
-    any font size command from \cs{tiny} to \cs{Huge}.
-    \item
-    Issues an error if the font size would be changed by more than nine steps.
+    any \cs{\meta{font size command}}.
+    \item Issues an error if $\abs{\meta{integer}}>\num{9}$.
     \item
     Issues a warning and uses \cs{tiny} if the new font size would be smaller
     than \cs{tiny}.

@@ -34,8 +34,8 @@ Version 5.1.0\quad 24 November 2026
   \cs{small}, \cs{normalsize}, \cs{large}, \cs{Large}, \cs{LARGE}, \cs{huge},
   and \cs{Huge}.
   \item
-  Defines lengths that store the current font size, font baselineskip, and the
-  font size of \cs{normalsize}.
+  Defines registers that store the current font size, font baselineskip, and
+  the font size of \cs{normalsize}.
   \item
   Set the font size relative to the current font size using more robust tools
   than the \pkg{scalefnt} and \pkg{relsize} packages.
@@ -381,24 +381,26 @@ This section documents the commands provided by the \pkg{fontscale} package.
   Examples are provided in \S\ref{sec:examples}.
 \end{codedoc}
 
-\subsection{Lengths}
-\label{subsec:lengths}
+\subsection{Registers}
+\label{subsec:registers}
+
+The registers documented in this subsection are read-only and should not be
+modified directly.
 
 \begin{codedoc}{\currentfontsize}
-  Dimen register (rigid length) that stores the current font size.
+  Dimen register that stores the current font size.
   This is more convenient than using \cs{f@size}.
 \end{codedoc}
 
 \begin{codedoc}{\currentfontbaselineskip}
-  Skip register (rubber length) that stores the current font baselineskip.
+  Skip register that stores the current font baselineskip.
   This is more convenient than using \cs{f@baselineskip}.
   (The font baselineskip should not be confused with the paragraph baselineskip
   \cs{baselineskip}.)
 \end{codedoc}
 
 \begin{codedoc}{\currentnormalsize}
-  Dimen register (rigid length) that stores the current font size of
-  \cs{normalsize}.
+  Dimen register that stores the current font size of \cs{normalsize}.
 \end{codedoc}
 
 \subsection{More font size commands}
@@ -773,6 +775,8 @@ This subsection provides examples of setting the keys
 
 This section documents the \pkg{expl3} programming support provided by the
 \pkg{fontscale} package.
+The variables documented in this section are read-only and should not be
+modified directly.
 
 \subsection{Compatibility with \cs{text_purify:n}}
 \label{subsec:textpurify}
@@ -802,7 +806,7 @@ this package.
   \end{syntax}
   The font size of \cs{\meta{font size command}}.
   \cs{l_fontscale_normalsize_size_dim} is equivalent to \cs{currentnormalsize}
-  (\S\ref{subsec:lengths}).
+  (\S\ref{subsec:registers}).
 \end{codedoc}
 
 \begin{codedoc}
@@ -829,12 +833,12 @@ this package.
 
 \begin{codedoc}{\l_fontscale_size_dim}
   The current font size.
-  Equivalent to \cs{currentfontsize} (\S\ref{subsec:lengths}).
+  Equivalent to \cs{currentfontsize} (\S\ref{subsec:registers}).
 \end{codedoc}
 
 \begin{codedoc}{\l_fontscale_baselineskip_skip}
   The current font baselineskip.
-  Equivalent to \cs{currentfontbaselineskip} (\S\ref{subsec:lengths}).
+  Equivalent to \cs{currentfontbaselineskip} (\S\ref{subsec:registers}).
 \end{codedoc}
 
 

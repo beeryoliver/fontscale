@@ -425,86 +425,74 @@
       }
       \__fontscale_keys_process_sizes:n
   }
-\cs_new_protected:cpn { __fontscale_keys_process_sizes_classic_10:n } #1
+\cs_new:cpn { __fontscale_keys_process_sizes_classic_10:n } #1
   {
-    \dim_set:cn { l_fontscale_#1_size_dim }
+    \str_case:nn {#1}
       {
-        \str_case:nn {#1}
-          {
-            { tiny         } {  6 }
-            { scriptsize   } {  7 }
-            { footnotesize } {  8 }
-            { small        } {  9 }
-            { large        } { 11 }
-            { Large        } { 12 }
-            { LARGE        } { 14 }
-            { huge         } { 16 }
-            { Huge         } { 18 }
-          }
-        \l__fontscale_classic_point_str
+        { tiny         } {  6 }
+        { scriptsize   } {  7 }
+        { footnotesize } {  8 }
+        { small        } {  9 }
+        { large        } { 11 }
+        { Large        } { 12 }
+        { LARGE        } { 14 }
+        { huge         } { 16 }
+        { Huge         } { 18 }
       }
+    \l__fontscale_classic_point_str
   }
-\cs_new_protected:cpn { __fontscale_keys_process_sizes_classic_11:n } #1
+\cs_new:cpn { __fontscale_keys_process_sizes_classic_11:n } #1
   {
-    \dim_set:cn { l_fontscale_#1_size_dim }
+    \str_case:nn {#1}
       {
-        \str_case:nn {#1}
-          {
-            { tiny         } {  7 }
-            { scriptsize   } {  8 }
-            { footnotesize } {  9 }
-            { small        } { 10 }
-            { large        } { 12 }
-            { Large        } { 14 }
-            { LARGE        } { 16 }
-            { huge         } { 18 }
-            { Huge         } { 21 }
-          }
-        \l__fontscale_classic_point_str
+        { tiny         } {  7 }
+        { scriptsize   } {  8 }
+        { footnotesize } {  9 }
+        { small        } { 10 }
+        { large        } { 12 }
+        { Large        } { 14 }
+        { LARGE        } { 16 }
+        { huge         } { 18 }
+        { Huge         } { 21 }
       }
+    \l__fontscale_classic_point_str
   }
-\cs_new_protected:cpn { __fontscale_keys_process_sizes_classic_12:n } #1
+\cs_new:cpn { __fontscale_keys_process_sizes_classic_12:n } #1
   {
-    \dim_set:cn { l_fontscale_#1_size_dim }
+    \str_case:nn {#1}
       {
-        \str_case:nn {#1}
-          {
-            { tiny         } {  8 }
-            { scriptsize   } {  9 }
-            { footnotesize } { 10 }
-            { small        } { 11 }
-            { large        } { 14 }
-            { Large        } { 16 }
-            { LARGE        } { 18 }
-            { huge         } { 21 }
-            { Huge         } { 24 }
-          }
-        \l__fontscale_classic_point_str
+        { tiny         } {  8 }
+        { scriptsize   } {  9 }
+        { footnotesize } { 10 }
+        { small        } { 11 }
+        { large        } { 14 }
+        { Large        } { 16 }
+        { LARGE        } { 18 }
+        { huge         } { 21 }
+        { Huge         } { 24 }
       }
+    \l__fontscale_classic_point_str
   }
-\cs_new_protected:Npn \__fontscale_keys_process_sizes_musical:n #1
+\cs_new:Npn \__fontscale_keys_process_sizes_musical:n #1
   {
-    \dim_set:cn { l_fontscale_#1_size_dim }
+    \fp_to_dim:n
       {
-        \fp_to_dim:n
-          {
-            \l__fontscale_musical_base_fp * \l__fontscale_musical_ratio_fp ^
-            (
-              \str_case:nn {#1}
-                {
-                  { tiny         } { -4 }
-                  { scriptsize   } { -3 }
-                  { footnotesize } { -2 }
-                  { small        } { -1 }
-                  { large        } {  1 }
-                  { Large        } {  2 }
-                  { LARGE        } {  3 }
-                  { huge         } {  4 }
-                  { Huge         } {  5 }
-                }
-              / \l__fontscale_musical_notes_fp
-            )
-          }
+        \l__fontscale_musical_base_fp * \l__fontscale_musical_ratio_fp ^
+        (
+          \str_case:nn {#1}
+            {
+              { tiny         } { -4 }
+              { scriptsize   } { -3 }
+              { footnotesize } { -2 }
+              { small        } { -1 }
+              { large        } {  1 }
+              { Large        } {  2 }
+              { LARGE        } {  3 }
+              { huge         } {  4 }
+              { Huge         } {  5 }
+            }
+          / \l__fontscale_musical_notes_fp
+        )
       }
   }
 \cs_new_protected:Npn \__fontscale_keys_process_sizes:n #1
@@ -537,7 +525,8 @@
           }
         \prg_break:
       }
-    \__fontscale_keys_process_sizes_aux:n {#1}
+    \dim_set:cn { l_fontscale_#1_size_dim }
+      { \__fontscale_keys_process_sizes_aux:n {#1} }
     \prg_break_point:
     \dim_compare:nF
       { \c_zero_dim < \use:c { l_fontscale_#1_size_dim } < 2048pt }

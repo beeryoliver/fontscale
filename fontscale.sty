@@ -335,10 +335,14 @@
       { \msg_error:nnn { fontscale } { math-mode-invalid } { fontscalesetup } }
       {
         \IfBooleanT #1 { \__fontscale_keys_set_initial: }
-        \keys_set:nn { fontscale } {#2}
-        \__fontscale_keys_process:
-        \normalsize
+        \__fontscale_setup:n {#2}
       }
+  }
+\cs_new_protected:Npn \__fontscale_setup:n #1
+  {
+    \keys_set:nn { fontscale } {#1}
+    \__fontscale_keys_process:
+    \normalsize
   }
 \cs_new_protected:Npn \__fontscale_keys_process:
   {

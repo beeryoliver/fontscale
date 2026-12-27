@@ -7,6 +7,12 @@ Changelog](https://keepachangelog.com/en/1.0.0/), and this project adheres to
 
 ## [Unreleased]
 
+## [v5.2.0] - 2026-12-26
+
+### Added
+- With `LaTeX2e` version 2026-06-01 or newer, the value of a key `<not set>` is
+  `\NoValue`.
+
 ## [v5.1.0] - 2026-11-24
 
 ### Added

@@ -7,7 +7,7 @@
 % Loading the package
 
 \NeedsTeXFormat{LaTeX2e}[2023-11-01]
-\ProvidesExplPackage{fontscale}{2026-11-24}{5.1.0}
+\ProvidesExplPackage{fontscale}{2026-12-26}{5.2.0}
   {A flexible interface for setting font sizes}
 
 \msg_new:nnn { fontscale } { l3kernel }
@@ -97,19 +97,19 @@
 
 \cs_new_protected:Npn \__fontscale_keys_dim_add:nNn #1#2#3
   {
-    \quark_if_no_value:NTF #2
+    \tl_if_eq:NNTF #2 \c_novalue_tl
       { \msg_error:nnn { fontscale } { keys-add } {#1} }
       { \tl_put_right:Nn #2 { + \dim_eval:n {#3} } }
   }
 \cs_new_protected:Npn \__fontscale_keys_skip_add:nNn #1#2#3
   {
-    \quark_if_no_value:NTF #2
+    \tl_if_eq:NNTF #2 \c_novalue_tl
       { \msg_error:nnn { fontscale } { keys-add } {#1} }
       { \tl_put_right:Nn #2 { + \skip_eval:n {#3} } }
   }
 \cs_new_protected:Npn \__fontscale_keys_fp_add:nNn #1#2#3
   {
-    \quark_if_no_value:NTF #2
+    \tl_if_eq:NNTF #2 \c_novalue_tl
       { \msg_error:nnn { fontscale } { keys-add } {#1} }
       { \tl_put_right:Nn #2 { + (#3) } }
   }
@@ -266,7 +266,7 @@
   }
 
 % Sets the keys to their initial values. This is significantly faster than
-% using .initial:n and \keys_precompile:nnN. The special value of \q_no_value
+% using .initial:n and \keys_precompile:nnN. The special value of \c_novalue_tl
 % is used to test if the key has been set by the user.
 \cs_new_protected:Npn \__fontscale_keys_set_initial:
   {
@@ -323,7 +323,7 @@
         \l__fontscale_huge_baselineskip_tl
         \l__fontscale_Huge_baselineskip_tl
       }
-      { \tl_set:Nn ##1 { \q_no_value } }
+      { \tl_set_eq:NN ##1 \c_novalue_tl }
   }
 \__fontscale_keys_set_initial:
 
@@ -369,7 +369,7 @@
   }
 \cs_new_protected:Npn \__fontscale_keys_process_sizes_normalsize:
   {
-    \quark_if_no_value:NTF \l__fontscale_normalsize_size_tl
+    \tl_if_eq:NNTF \l__fontscale_normalsize_size_tl \c_novalue_tl
       {
         \dim_set:Nn \l_fontscale_normalsize_size_dim
           {
@@ -497,7 +497,7 @@
   }
 \cs_new_protected:Npn \__fontscale_keys_process_sizes:n #1
   {
-    \quark_if_no_value:cF { l__fontscale_#1_size_normalsize_ratio_tl }
+    \tl_if_eq:cNF { l__fontscale_#1_size_normalsize_ratio_tl } \c_novalue_tl
       {
         \fp_set:Nn \l__fontscale_tmp_fp
           { \use:c { l__fontscale_#1_size_normalsize_ratio_tl } }
@@ -511,14 +511,15 @@
                 \dim_to_fp:n { \l_fontscale_normalsize_size_dim }
               }
           }
-        \quark_if_no_value:cT { l__fontscale_#1_size_tl } { \prg_break: }
+        \tl_if_eq:cNT { l__fontscale_#1_size_tl } \c_novalue_tl { \prg_break: }
       }
-    \quark_if_no_value:cF { l__fontscale_#1_size_tl }
+    \tl_if_eq:cNF { l__fontscale_#1_size_tl } \c_novalue_tl
       {
         \dim_set:cn { l_fontscale_#1_size_dim }
           { \use:c { l__fontscale_#1_size_tl } }
         \tl_set:cv { l__fontscale_#1_size_tl } { l_fontscale_#1_size_dim }
-        \quark_if_no_value:cF { l__fontscale_#1_size_normalsize_ratio_tl }
+        \tl_if_eq:cNF { l__fontscale_#1_size_normalsize_ratio_tl }
+          \c_novalue_tl
           {
             \msg_warning:nnn { fontscale }
               { size-normalsize-ratio-overwritten } {#1}
@@ -566,7 +567,7 @@
   }
 \cs_new_protected:Npn \__fontscale_keys_process_baselineskips:n #1
   {
-    \quark_if_no_value:cF { l__fontscale_#1_baselineskip_size_ratio_tl }
+    \tl_if_eq:cNF { l__fontscale_#1_baselineskip_size_ratio_tl } \c_novalue_tl
       {
         \fp_set:Nn \l__fontscale_tmp_fp
           { \use:c { l__fontscale_#1_baselineskip_size_ratio_tl } }
@@ -580,16 +581,17 @@
                 \dim_to_fp:n { \use:c { l_fontscale_#1_size_dim } }
               }
           }
-        \quark_if_no_value:cT { l__fontscale_#1_baselineskip_tl }
+        \tl_if_eq:cNT { l__fontscale_#1_baselineskip_tl } \c_novalue_tl
           { \prg_break: }
       }
-    \quark_if_no_value:cF { l__fontscale_#1_baselineskip_tl }
+    \tl_if_eq:cNF { l__fontscale_#1_baselineskip_tl } \c_novalue_tl
       {
         \skip_set:cn { l_fontscale_#1_baselineskip_skip }
           { \use:c { l__fontscale_#1_baselineskip_tl } }
         \tl_set:cv { l__fontscale_#1_baselineskip_tl }
           { l_fontscale_#1_baselineskip_skip }
-        \quark_if_no_value:cF { l__fontscale_#1_baselineskip_size_ratio_tl }
+        \tl_if_eq:cNF { l__fontscale_#1_baselineskip_size_ratio_tl }
+          \c_novalue_tl
           {
             \msg_warning:nnn { fontscale }
               { baselineskip-size-ratio-overwritten } {#1}
